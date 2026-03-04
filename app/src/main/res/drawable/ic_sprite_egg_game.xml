@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Egg body: oval shape, yellow for game -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M24,8 C14,8 8,16 8,26 C8,36 14,42 24,42 C34,42 40,36 40,26 C40,16 34,8 24,8 Z" />
+    <!-- Gamepad element -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,21 L34,21 C35,21 36,22 36,23 L36,29 C36,30 35,31 34,31 L14,31 C13,31 12,30 12,29 L12,23 C12,22 13,21 14,21 Z" />
+    <!-- D-pad -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M17,24 L17,25 L18,25 L18,26 L19,26 L19,25 L20,25 L20,24 L19,24 L19,23 L18,23 L18,24 Z" />
+    <!-- Buttons -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M28,24 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M31,26 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+</vector>

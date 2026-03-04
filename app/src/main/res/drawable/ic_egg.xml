@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Egg shape -->
+    <path
+        android:fillColor="#FFF9C4"
+        android:strokeColor="#F9A825"
+        android:strokeWidth="2"
+        android:pathData="M60,15 C35,15 20,50 20,75 C20,100 37,110 60,110 C83,110 100,100 100,75 C100,50 85,15 60,15 Z" />
+    <!-- Crack line -->
+    <path
+        android:strokeColor="#F9A825"
+        android:strokeWidth="1.5"
+        android:pathData="M40,60 L50,55 L45,65 L55,60 L50,70 L60,65" />
+</vector>

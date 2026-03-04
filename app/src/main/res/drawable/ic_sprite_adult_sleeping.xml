@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Adult: larger character silhouette, purple for sleeping -->
+    <!-- Head -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M24,4 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- Body -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M14,22 C14,19 17,17 24,17 C31,17 34,19 34,22 L34,38 C34,40 31,42 24,42 C17,42 14,40 14,38 Z" />
+    <!-- Arms -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M6,26 L14,28 L14,33 L6,31 Z" />
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M42,26 L34,28 L34,33 L42,31 Z" />
+    <!-- Moon (sleeping) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,8 C20,5 23,3.5 26,4 C22.5,5 21.5,8 23,11 C24,13.5 27,14.5 30,13.5 C28,17 24,17 22,15 C20,13 19.5,10.5 20,8 Z" />
+    <!-- Z letters -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:pathData="M33,4 L37,4 L33,8 L37,8" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1"
+        android:pathData="M36,1 L39,1 L36,4 L39,4" />
+    <!-- Closed eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M20,9 Q22,8 24,9" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M26,9 Q28,8 30,9" />
+    <!-- Legs -->
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M16,38 L16,44 L20,44 L20,38 Z" />
+    <path
+        android:fillColor="#9C27B0"
+        android:pathData="M28,38 L28,44 L32,44 L32,38 Z" />
+</vector>

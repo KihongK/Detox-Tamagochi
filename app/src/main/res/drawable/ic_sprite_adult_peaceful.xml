@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Adult: larger character silhouette, green for peaceful -->
+    <!-- Head -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M24,4 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- Body -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M14,22 C14,19 17,17 24,17 C31,17 34,19 34,22 L34,38 C34,40 31,42 24,42 C17,42 14,40 14,38 Z" />
+    <!-- Arms open (welcoming) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M4,22 L14,26 L14,31 L4,27 Z" />
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M44,22 L34,26 L34,31 L44,27 Z" />
+    <!-- Legs -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M16,38 L16,44 L20,44 L20,38 Z" />
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M28,38 L28,44 L32,44 L32,38 Z" />
+    <!-- Happy eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,8 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,8 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <!-- Big smile -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M18,12 Q24,18 30,12" />
+    <!-- Heart -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,25 C24,25 21,22 19.5,23.5 C18,25 19.5,27.5 24,30 C28.5,27.5 30,25 28.5,23.5 C27,22 24,25 24,25 Z" />
+</vector>

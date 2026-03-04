@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Adult: larger character silhouette, red for video -->
+    <!-- Head -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M24,4 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- Body -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M14,22 C14,19 17,17 24,17 C31,17 34,19 34,22 L34,36 C34,38 31,40 24,40 C17,40 14,38 14,36 Z" />
+    <!-- Arms on armrests (sitting watching) -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M6,28 L14,28 L14,33 L6,33 Z" />
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M42,28 L34,28 L34,33 L42,33 Z" />
+    <!-- Legs -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M16,36 L16,44 L20,44 L20,36 Z" />
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M28,36 L28,44 L32,44 L32,36 Z" />
+    <!-- TV/Screen in front -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,28 L40,28 C41,28 42,29 42,30 L42,44 C42,45 41,46 40,46 L8,46 C7,46 6,45 6,44 L6,30 C6,29 7,28 8,28 Z" />
+    <!-- Play button on screen -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M18,32 L18,42 L32,37 Z" />
+    <!-- Wide eyes (entranced) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,8 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,8 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

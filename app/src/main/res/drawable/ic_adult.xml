@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Body -->
+    <path
+        android:fillColor="#81D4FA"
+        android:strokeColor="#0288D1"
+        android:strokeWidth="2"
+        android:pathData="M60,10 C35,10 15,35 15,60 C15,85 35,110 60,110 C85,110 105,85 105,60 C105,35 85,10 60,10 Z" />
+    <!-- Crown -->
+    <path
+        android:fillColor="#FFD54F"
+        android:strokeColor="#F9A825"
+        android:strokeWidth="1.5"
+        android:pathData="M40,18 L45,5 L52,15 L60,2 L68,15 L75,5 L80,18 Z" />
+    <!-- Left eye -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M42,50 C42,46 46,43 50,43 C54,43 58,46 58,50 C58,54 54,57 50,57 C46,57 42,54 42,50 Z" />
+    <!-- Right eye -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M62,50 C62,46 66,43 70,43 C74,43 78,46 78,50 C78,54 74,57 70,57 C66,57 62,54 62,50 Z" />
+    <!-- Big smile -->
+    <path
+        android:strokeColor="#212121"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M38,68 Q60,90 82,68" />
+    <!-- Left arm -->
+    <path
+        android:strokeColor="#0288D1"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M20,60 L8,50" />
+    <!-- Right arm -->
+    <path
+        android:strokeColor="#0288D1"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M100,60 L112,50" />
+</vector>

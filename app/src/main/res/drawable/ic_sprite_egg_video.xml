@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Egg body: oval shape, red for video -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M24,8 C14,8 8,16 8,26 C8,36 14,42 24,42 C34,42 40,36 40,26 C40,16 34,8 24,8 Z" />
+    <!-- Play button element -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,18 L20,32 L33,25 Z" />
+</vector>

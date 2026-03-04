@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Egg body: oval shape, blue for SNS -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M24,8 C14,8 8,16 8,26 C8,36 14,42 24,42 C34,42 40,36 40,26 C40,16 34,8 24,8 Z" />
+    <!-- Chat bubble element -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,18 L32,18 C33,18 34,19 34,20 L34,28 C34,29 33,30 32,30 L22,30 L18,34 L18,30 L16,30 C15,30 14,29 14,28 L14,20 C14,19 15,18 16,18 Z" />
+    <!-- Dots in bubble -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M20,24 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M24,24 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M28,24 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+</vector>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Adult: larger character silhouette, yellow for game -->
+    <!-- Head -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M24,4 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- Body -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M14,22 C14,19 17,17 24,17 C31,17 34,19 34,22 L34,38 C34,40 31,42 24,42 C17,42 14,40 14,38 Z" />
+    <!-- Arms holding gamepad -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M6,28 L14,28 L14,34 L6,34 Z" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M42,28 L34,28 L34,34 L42,34 Z" />
+    <!-- Legs -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M16,38 L16,44 L20,44 L20,38 Z" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M28,38 L28,44 L32,44 L32,38 Z" />
+    <!-- Gamepad -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,28 L40,28 C41,28 42,29 42,30 L42,38 C42,39 41,40 40,40 L8,40 C7,40 6,39 6,38 L6,30 C6,29 7,28 8,28 Z" />
+    <!-- D-pad left side -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M12,32 L16,32 L16,30 L17,30 L17,32 L21,32 L21,33 L17,33 L17,35 L16,35 L16,33 L12,33 Z" />
+    <!-- Action buttons right side -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M28,31 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M33,31 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M30.5,35 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <!-- Focused eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,8 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,8 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <!-- Determined mouth -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M20,13 L28,13" />
+</vector>
