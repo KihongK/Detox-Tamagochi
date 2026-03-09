@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Process
+import android.provider.Settings
+import com.detox.tamagotchi.service.DetoxAccessibilityService
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.detox.tamagotchi.data.DetoxDataStore
@@ -33,6 +35,9 @@ class SettingsViewModel @Inject constructor(
     private val _hasNotificationPermission = MutableStateFlow(false)
     val hasNotificationPermission: StateFlow<Boolean> = _hasNotificationPermission.asStateFlow()
 
+    private val _hasAccessibilityPermission = MutableStateFlow(false)
+    val hasAccessibilityPermission: StateFlow<Boolean> = _hasAccessibilityPermission.asStateFlow()
+
     val autoStart: StateFlow<Boolean> = dataStore.autoStartFlow
         .stateIn(
             scope = viewModelScope,
@@ -55,6 +60,7 @@ class SettingsViewModel @Inject constructor(
     fun checkPermissions() {
         _hasUsageStatsPermission.value = checkUsageStatsPermission()
         _hasNotificationPermission.value = checkNotificationPermission()
+        _hasAccessibilityPermission.value = checkAccessibilityPermission()
     }
 
     fun setAutoStart(enabled: Boolean) {
@@ -97,5 +103,14 @@ class SettingsViewModel @Inject constructor(
         } else {
             true
         }
+    }
+
+    private fun checkAccessibilityPermission(): Boolean {
+        val service = "${context.packageName}/${DetoxAccessibilityService::class.java.canonicalName}"
+        val enabledServices = Settings.Secure.getString(
+            context.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        return enabledServices.contains(service)
     }
 }

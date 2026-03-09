@@ -27,6 +27,28 @@ val LightGreen40 = Color(0xFF558B2F)
 val SurfaceLight = Color(0xFFFAFDF7)
 val SurfaceDark = Color(0xFF1A1C1A)
 
+// Gradient accent colors for bars
+val GradientGreen = Color(0xFF56CF5A)
+val GradientYellow = Color(0xFFFFD93D)
+val GradientRed = Color(0xFFFF4757)
+
+// EXP gradient colors
+val ExpBlue = Color(0xFF5B8DEF)
+val ExpPurple = Color(0xFFA855F7)
+
+// Soft pastel accents
+val SoftPurple = Color(0xFFD4B8FF)
+val SoftBlue = Color(0xFFB8DCFF)
+val SoftPink = Color(0xFFFFB8D4)
+val SoftMint = Color(0xFFB8FFE4)
+val SoftYellow = Color(0xFFFFFDE0)
+
+// Background gradient colors
+val BgGradientTopLight = Color(0xFFF0FFF4)
+val BgGradientBottomLight = Color(0xFFE3F2FD)
+val BgGradientTopDark = Color(0xFF1A2B1E)
+val BgGradientBottomDark = Color(0xFF0D1B25)
+
 val LightColorScheme = lightColorScheme(
     primary = Green40,
     onPrimary = Color.White,

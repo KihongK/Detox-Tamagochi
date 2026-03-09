@@ -13,11 +13,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.detox.tamagotchi.R
 import com.detox.tamagotchi.domain.model.EvolutionStage
+import com.detox.tamagotchi.ui.theme.SoftMint
+import com.detox.tamagotchi.ui.theme.SoftPink
+import com.detox.tamagotchi.ui.theme.SoftYellow
 
 @Composable
 fun TamagotchiDisplay(
@@ -35,21 +41,51 @@ fun TamagotchiDisplay(
         label = "scale"
     )
 
+    val glowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 0.55f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "glow_alpha"
+    )
+
     val drawableRes = when (evolutionStage) {
         EvolutionStage.EGG -> R.drawable.ic_egg
         EvolutionStage.BABY -> R.drawable.ic_baby
         EvolutionStage.ADULT -> R.drawable.ic_adult
     }
 
+    val glowColor = when (evolutionStage) {
+        EvolutionStage.EGG -> SoftYellow
+        EvolutionStage.BABY -> SoftPink
+        EvolutionStage.ADULT -> SoftMint
+    }
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
+            .drawBehind {
+                val glowRadius = size.minDimension * 0.75f
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            glowColor.copy(alpha = glowAlpha),
+                            glowColor.copy(alpha = glowAlpha * 0.4f),
+                            Color.Transparent
+                        ),
+                        radius = glowRadius
+                    ),
+                    radius = glowRadius
+                )
+            }
     ) {
         Image(
             painter = painterResource(id = drawableRes),
             contentDescription = evolutionStage.name,
             modifier = Modifier
-                .size(160.dp)
+                .size(200.dp)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale

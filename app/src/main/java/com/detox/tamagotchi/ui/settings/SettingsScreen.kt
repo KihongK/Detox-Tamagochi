@@ -1,5 +1,7 @@
 package com.detox.tamagotchi.ui.settings
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -53,8 +56,10 @@ fun SettingsScreen(
 ) {
     val hasUsageStatsPermission by viewModel.hasUsageStatsPermission.collectAsState()
     val hasNotificationPermission by viewModel.hasNotificationPermission.collectAsState()
+    val hasAccessibilityPermission by viewModel.hasAccessibilityPermission.collectAsState()
     val autoStart by viewModel.autoStart.collectAsState()
     val tamagotchiName by viewModel.tamagotchiName.collectAsState()
+    val context = LocalContext.current
 
     var nameInput by remember { mutableStateOf(tamagotchiName) }
 
@@ -231,6 +236,50 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = if (hasNotificationPermission) HealthyGreen else CriticalRed
                         )
+                    }
+
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+                    // Accessibility Service Permission
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.accessibility_permission),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = stringResource(R.string.accessibility_permission_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = if (hasAccessibilityPermission) {
+                                stringResource(R.string.permission_granted)
+                            } else {
+                                stringResource(R.string.permission_not_granted)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (hasAccessibilityPermission) HealthyGreen else CriticalRed
+                        )
+                    }
+                    if (!hasAccessibilityPermission) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.grant_permission))
+                        }
                     }
                 }
             }

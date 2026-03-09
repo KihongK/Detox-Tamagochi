@@ -3,7 +3,6 @@ package com.detox.tamagotchi.ui.main
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.detox.tamagotchi.data.DetoxDataStore
 import com.detox.tamagotchi.data.entity.TamagotchiEntity
 import com.detox.tamagotchi.data.repository.TamagotchiRepository
 import com.detox.tamagotchi.domain.model.EvolutionStage
@@ -15,7 +14,6 @@ import com.detox.tamagotchi.service.ServiceController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,7 +28,6 @@ class MainViewModel @Inject constructor(
     private val getTodayStatsUseCase: GetTodayStatsUseCase,
     private val initializeTamagotchiUseCase: InitializeTamagotchiUseCase,
     private val serviceController: ServiceController,
-    private val dataStore: DetoxDataStore,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -45,23 +42,11 @@ class MainViewModel @Inject constructor(
     private val _todayStats = MutableStateFlow(UsageSummary(0L, 0L, 0))
     val todayStats: StateFlow<UsageSummary> = _todayStats.asStateFlow()
 
-    val serviceRunning: StateFlow<Boolean> = dataStore.serviceRunningFlow
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = false
-        )
-
     init {
         viewModelScope.launch {
             initializeTamagotchiUseCase()
             refreshTodayStats()
-
-            // Auto-restart service if it was previously running
-            val wasRunning = dataStore.serviceRunningFlow.first()
-            if (wasRunning && !serviceController.isServiceRunning(context)) {
-                serviceController.start(context)
-            }
+            serviceController.start(context)
         }
     }
 
@@ -69,14 +54,6 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch {
             _todayStats.value = getTodayStatsUseCase()
         }
-    }
-
-    fun startService() {
-        serviceController.start(context)
-    }
-
-    fun stopService() {
-        serviceController.stop(context)
     }
 
     private fun TamagotchiEntity.toTamagotchiState(): TamagotchiState {
