@@ -37,10 +37,11 @@
     <string name="about_description">Detox Tamagotchi helps you build healthy phone habits by growing a virtual pet that thrives when you put your phone down.</string>
 
     <!-- App Selector -->
-    <string name="select_stimulating_apps">Select Stimulating Apps</string>
-    <string name="search_apps">Search apps…</string>
-    <string name="selected_count">%d selected</string>
-    <string name="no_apps_found">No apps found</string>
+    <string name="select_stimulating_apps">자극 앱 선택</string>
+    <string name="search_apps">앱 검색…</string>
+    <string name="selected_count">%d개 선택됨</string>
+    <string name="excluded_count">%d excluded</string>
+    <string name="no_apps_found">앱을 찾을 수 없습니다</string>
 
     <!-- Notifications -->
     <string name="foreground_channel_name">Detox Tracking</string>
@@ -127,6 +128,25 @@
     <string name="reset_defaults">Reset to Defaults</string>
     <string name="balance_saved">Balance settings saved</string>
     <string name="view_collection">View Collection</string>
+
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">Detox Tamagotchi uses this to detect when stimulating apps are opened and show a confirmation overlay.</string>
+    <string name="accessibility_service_label">Detox Tamagotchi App Monitor</string>
+    <string name="accessibility_permission">Accessibility Service</string>
+    <string name="accessibility_permission_desc">Required to detect stimulating app launches in real-time</string>
+    <string name="accessibility_permission_granted">Accessibility: Granted</string>
+    <string name="accessibility_permission_not_granted">Accessibility: Not Granted</string>
+
+    <!-- Negative App Confirmation Overlay -->
+    <string name="overlay_message_1">정말 쓰려고…?</string>
+    <string name="overlay_message_2">나… 괜찮아…</string>
+    <string name="overlay_message_3">조금만 참아볼까?</string>
+    <string name="overlay_message_4">같이 쉬자…</string>
+    <string name="overlay_message_5">%s(이)가 슬퍼하고 있어요</string>
+    <string name="overlay_app_label">(%s)</string>
+    <string name="overlay_yes">예</string>
+    <string name="overlay_no">아니오</string>
+    <string name="overlay_reward_toast">+5 포인트! 잘 참았어요!</string>
 
     <!-- Metric Notification -->
     <string name="metric_screen_off_label">화면 끄기</string>
