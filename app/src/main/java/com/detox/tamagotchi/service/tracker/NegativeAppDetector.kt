@@ -46,7 +46,7 @@ class NegativeAppDetector @Inject constructor(
                 val interval = if (fastPolling) POLL_INTERVAL_FAST_MS else POLL_INTERVAL_NORMAL_MS
                 delay(interval)
 
-                val negativePackages = negativeAppRepository.getAllSync().map { it.packageName }.toSet()
+                val negativePackages = negativeAppRepository.getAllNegativePackages()
                 val foregroundApp = getCurrentForegroundApp()
 
                 if (foregroundApp != null && foregroundApp in negativePackages) {

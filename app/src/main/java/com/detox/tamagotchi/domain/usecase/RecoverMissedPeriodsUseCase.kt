@@ -1,5 +1,9 @@
 package com.detox.tamagotchi.domain.usecase
 
+import com.detox.tamagotchi.data.dao.DetoxSessionDao
+import com.detox.tamagotchi.data.dao.UsageRecordDao
+import com.detox.tamagotchi.data.entity.DetoxSessionEntity
+import com.detox.tamagotchi.data.entity.UsageRecordEntity
 import com.detox.tamagotchi.data.repository.TamagotchiRepository
 import com.detox.tamagotchi.domain.GameBalanceConfig
 import com.detox.tamagotchi.domain.util.Clock
@@ -9,6 +13,8 @@ class RecoverMissedPeriodsUseCase @Inject constructor(
     private val tamagotchiRepository: TamagotchiRepository,
     private val calculatePointsUseCase: CalculatePointsUseCase,
     private val updateTamagotchiUseCase: UpdateTamagotchiUseCase,
+    private val detoxSessionDao: DetoxSessionDao,
+    private val usageRecordDao: UsageRecordDao,
     private val clock: Clock
 ) {
     /**
@@ -47,5 +53,33 @@ class RecoverMissedPeriodsUseCase @Inject constructor(
 
         val pointResult = calculatePointsUseCase(screenOffMinutes, negativeAppMinutes)
         updateTamagotchiUseCase(pointResult)
+
+        if (screenOffMs > 0) {
+            detoxSessionDao.insert(
+                DetoxSessionEntity(
+                    startTime = lastCheck,
+                    endTime = now,
+                    screenOffDurationMs = screenOffMs,
+                    pointsEarned = pointResult.positivePoints,
+                    recordedAt = now
+                )
+            )
+        }
+
+        val negativeUsageEntries = usageMap.filter { it.key in negativePackages }
+        for ((pkg, durationMs) in negativeUsageEntries) {
+            if (durationMs > 0) {
+                usageRecordDao.insert(
+                    UsageRecordEntity(
+                        packageName = pkg,
+                        appName = pkg.substringAfterLast('.'),
+                        usageDurationMs = durationMs,
+                        isNegativeApp = true,
+                        pointsApplied = 0,
+                        recordedAt = now
+                    )
+                )
+            }
+        }
     }
 }
