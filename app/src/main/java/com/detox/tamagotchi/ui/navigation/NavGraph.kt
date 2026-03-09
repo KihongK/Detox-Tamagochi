@@ -10,16 +10,26 @@ import com.detox.tamagotchi.ui.collection.CollectionScreen
 import com.detox.tamagotchi.ui.main.MainScreen
 import com.detox.tamagotchi.ui.settings.GameBalanceSettingsScreen
 import com.detox.tamagotchi.ui.settings.SettingsScreen
+import com.detox.tamagotchi.ui.splash.SplashScreen
 
 @Composable
 fun NavGraph(
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Screen.Main.route
+    startDestination: String = Screen.Splash.route
 ) {
     NavHost(
         navController = navController,
         startDestination = startDestination
     ) {
+        composable(Screen.Splash.route) {
+            SplashScreen(
+                onReady = {
+                    navController.navigate(Screen.Main.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                }
+            )
+        }
         composable(Screen.Main.route) {
             MainScreen(
                 onNavigateToSettings = {
