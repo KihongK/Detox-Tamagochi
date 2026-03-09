@@ -29,6 +29,9 @@ interface TamagotchiDao {
         updatedAt: Long
     )
 
+    @Query("UPDATE tamagotchi SET exp = exp + :amount, level = 1 + CAST((exp + :amount) / :expPerLevel AS INTEGER), lastCheckTimestamp = :updatedAt, updatedAt = :updatedAt WHERE id = 1")
+    suspend fun addExp(amount: Int, expPerLevel: Int, updatedAt: Long)
+
     @Query("UPDATE tamagotchi SET evolutionStage = :stage, hp = :hp, updatedAt = :updatedAt WHERE id = 1")
     suspend fun updateEvolutionStage(stage: String, hp: Int, updatedAt: Long)
 }

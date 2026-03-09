@@ -30,6 +30,9 @@ class TamagotchiRepositoryImpl @Inject constructor(
         updatedAt: Long
     ) = tamagotchiDao.updateHpAndExp(hp, exp, level, lastHpZeroTimestamp, lastLowHpTimestamp, lastCheckTimestamp, updatedAt)
 
+    override suspend fun addExp(amount: Int, expPerLevel: Int, updatedAt: Long) =
+        tamagotchiDao.addExp(amount, expPerLevel, updatedAt)
+
     override suspend fun updateEvolutionStage(stage: String, hp: Int, updatedAt: Long) =
         tamagotchiDao.updateEvolutionStage(stage, hp, updatedAt)
 }

@@ -9,4 +9,6 @@ interface NegativeAppRepository {
     suspend fun insert(app: NegativeAppEntity)
     suspend fun delete(packageName: String)
     suspend fun isNegativeApp(packageName: String): Boolean
+    suspend fun getAllNegativePackages(): Set<String>
+    suspend fun clearAll()
 }

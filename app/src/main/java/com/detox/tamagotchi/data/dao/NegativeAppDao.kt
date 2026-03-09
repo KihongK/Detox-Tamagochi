@@ -23,4 +23,7 @@ interface NegativeAppDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM negative_apps WHERE packageName = :packageName)")
     suspend fun isNegativeApp(packageName: String): Boolean
+
+    @Query("DELETE FROM negative_apps")
+    suspend fun clearAll()
 }

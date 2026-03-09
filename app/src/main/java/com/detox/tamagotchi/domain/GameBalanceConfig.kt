@@ -25,4 +25,7 @@ object GameBalanceConfig {
 
     // Polling — 30초마다 체크 (테스트용)
     const val CHECK_INTERVAL_MS = 30 * 1000L
+
+    // App Block — 부정 앱 차단 확인 시 보상
+    const val NEGATIVE_APP_AVOIDANCE_REWARD = 5
 }

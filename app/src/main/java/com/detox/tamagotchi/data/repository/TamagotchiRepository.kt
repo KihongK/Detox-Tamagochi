@@ -16,5 +16,6 @@ interface TamagotchiRepository {
         lastCheckTimestamp: Long,
         updatedAt: Long
     )
+    suspend fun addExp(amount: Int, expPerLevel: Int, updatedAt: Long)
     suspend fun updateEvolutionStage(stage: String, hp: Int, updatedAt: Long)
 }
